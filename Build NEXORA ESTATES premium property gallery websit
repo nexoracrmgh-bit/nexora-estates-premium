@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA ESTATES | Luxury Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#10251e;--dark:#08140e;--gold:#c7a66b;--cream:#f5f2eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#18221c}
+header{position:absolute;top:0;width:100%;z-index:5;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;color:white;border-bottom:1px solid #ffffff30}
+.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:3px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:28px}
+nav a{color:white;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{height:90vh;min-height:620px;display:flex;align-items:center;padding:130px 9% 70px;color:white;background:linear-gradient(90deg,#07130df0,#07130d70),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:700px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;text-transform:uppercase;margin-bottom:20px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+.hero h1{font-size:clamp(48px,7vw,82px);line-height:1.08;margin-bottom:22px}
+.hero p{max-width:520px;line-height:1.9;color:#e1e4df;font-size:14px}
+.btn{display:inline-block;margin-top:25px;padding:15px 24px;background:var(--gold);color:#102019;text-decoration:none;border:0;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--green);padding:32px 9%;color:white;gap:20px}
+.stat strong{display:block;font-family:'Playfair Display';font-size:28px;color:var(--gold)}
+.stat span{font-size:10px;letter-spacing:1px;color:#ccd0ca}
+section{padding:85px 8%}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:clamp(32px,4vw,46px);color:var(--green);margin:10px 0}
+.section-head p{font-size:13px;color:#777;line-height:1.8}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.filters input,.filters select{padding:13px 15px;border:1px solid #ddd8ce;background:white;min-width:180px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:white;box-shadow:0 8px 25px #14251a0d;overflow:hidden}
+.card-image{height:245px;position:relative;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-image img{transform:scale(1.05)}
+.tag{position:absolute;top:15px;left:15px;background:var(--green);color:white;padding:8px 12px;font-size:9px;letter-spacing:1px}
+.info{padding:22px}
+.location{color:#9b8051;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.info h3{font-size:22px;margin:9px 0}
+.price{font-weight:700;font-size:19px;color:var(--green);margin:12px 0}
+.features{border-top:1px solid #eee;padding-top:14px;display:flex;gap:17px;color:#777;font-size:11px}
+.details{margin-top:18px;border:0;background:none;color:#9b8051;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:1px}
+.about{background:var(--green);color:white;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover}
+.about h2{font-size:43px;line-height:1.2;margin:15px 0 22px}
+.about p{font-size:13px;line-height:2;color:#cbd1cb;margin-bottom:15px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:white;border:1px solid #e5e0d6;padding:30px}
+.service .num{font-family:'Playfair Display';font-size:28px;color:var(--gold)}
+.service h3{font-size:21px;margin:12px 0}
+.service p{font-size:13px;color:#777;line-height:1.8}
+.contact{background:#ebe7dd}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-size:42px;color:var(--green);margin:12px 0 20px}
+.contact p{font-size:13px;color:#777;line-height:1.9}
+.form{display:grid;gap:13px}
+.form input,.form select,.form textarea{width:100%;padding:15px;border:1px solid #d9d4c8;background:white;outline:none}
+.form textarea{height:130px;resize:vertical}
+.form button{width:max-content}
+footer{background:var(--dark);color:white;text-align:center;padding:42px 8%}
+footer p{font-size:11px;color:#aeb5ad;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:25px 12px}
+.modal-box{max-width:950px;margin:20px auto;background:white;position:relative}
+.close{position:absolute;right:12px;top:12px;z-index:2;border:0;background:var(--green);color:white;width:40px;height:40px;font-size:25px;cursor:pointer}
+.modal-content{padding:28px}
+.modal-content h2{font-size:34px;margin:8px 0}
+.modal-content p{color:#666;line-height:1.8;font-size:13px;margin:12px 0}
+.modal-content .price{font-size:24px}
+.gallery-main{position:relative;background:#111}
+.gallery-main img{display:block;width:100%;height:430px;object-fit:cover}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:43px;height:43px;border:0;border-radius:50%;background:#10251edb;color:white;font-size:25px;cursor:pointer}
+.gallery-arrow.prev{left:15px}
+.gallery-arrow.next{right:15px}
+.gallery-count{position:absolute;bottom:12px;right:15px;background:#0009;color:white;padding:7px 12px;font-size:11px}
+.thumbs{display:flex;gap:9px;overflow-x:auto;padding:12px 0}
+.thumbs img{width:100px;height:70px;object-fit:cover;cursor:pointer;opacity:.65;border:2px solid transparent}
+.thumbs img.active{opacity:1;border-color:var(--gold)}
+.no-results{text-align:center;grid-column:1/-1;padding:35px;color:#777}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.about,.contact-wrap{grid-template-columns:1fr}.services{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:18px 6%}.menu{display:block}nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:24px;background:var(--green);flex-direction:column}nav.open{display:flex}.hero{height:auto;min-height:620px;padding:130px 7% 70px}.stats{padding:25px 6%}.stat strong{font-size:21px}.stat span{font-size:8px}section{padding:60px 6%}.grid{grid-template-columns:1fr}.about img{height:280px}.about h2,.contact h2{font-size:35px}.gallery-main img{height:260px}.modal-content{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NEXORA <span>ESTATES</span></div>
+ <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+ <nav>
+  <a href="#home">HOME</a><a href="#properties">PROPERTIES</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">A WORLD OF EXCEPTIONAL LIVING</div>
+  <h1>Discover a Place Beyond Ordinary.</h1>
+  <p>Explore an exclusive showcase of exceptional homes and extraordinary properties in the world's most desirable destinations.</p>
+  <a href="#properties" class="btn">EXPLORE PROPERTIES →</a>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>Global</strong><span>PROPERTY COLLECTION</span></div>
+ <div class="stat"><strong>Luxury</strong><span>CURATED EXPERIENCES</span></div>
+ <div class="stat"><strong>Personal</strong><span>CLIENT SERVICE</span></div>
+</div>
+
+<section id="properties">
+ <div class="section-head">
+  <div class="eyebrow">THE COLLECTION</div>
+  <h2>Exceptional Properties</h2>
+  <p>Discover remarkable homes across the world's most sought-after destinations.</p>
+ </div>
+ <div class="filters">
+  <input id="search" placeholder="Search properties or cities..." oninput="renderProperties()">
+  <select id="country" onchange="renderProperties()">
+   <option value="">All destinations</option><option>Dubai</option><option>London</option><option>Monaco</option><option>New York</option><option>Abu Dhabi</option><option>Paris</option>
+  </select>
+  <select id="type" onchange="renderProperties()">
+   <option value="">All property types</option><option>Villa</option><option>Penthouse</option><option>Apartment</option><option>Estate</option>
+  </select>
+ </div>
+ <div class="grid" id="propertyGrid"></div>
+</section>
+
+<section class="about" id="about">
+ <div>
+  <div class="eyebrow">ABOUT NEXORA ESTATES</div>
+  <h2>Where Exceptional Living Meets Exceptional Service.</h2>
+  <p>Nexora Estates presents a curated showcase of luxury homes and extraordinary properties from around the world.</p>
+  <p>From contemporary city residences to peaceful waterfront retreats, we make discovering exceptional places an inspiring experience.</p>
+  <a href="#contact" class="btn">CONNECT WITH US →</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Luxury interior">
+</section>
+
+<section id="services">
+ <div class="section-head"><div class="eyebrow">WHAT WE OFFER</div><h2>A Refined Property Experience</h2><p>Explore our approach to discovering and showcasing exceptional real estate.</p></div>
+ <div class="services">
+  <div class="service"><div class="num">01</div><h3>Property Discovery</h3><p>Explore an international collection of luxury homes and remarkable residences.</p></div>
+  <div class="service"><div class="num">02</div><h3>Personal Enquiries</h3><p>Connect with us to discuss a property and request additional information.</p></div>
+  <div class="service"><div class="num">03</div><h3>Global Perspective</h3><p>Discover inspiring properties across some of the world's most desirable cities.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-wrap">
+  <div><div class="eyebrow">LET'S CONNECT</div><h2>Find Your Next Exceptional Address.</h2><p>Interested in a property or want to learn more about Nexora Estates? Send us an enquiry.</p><p style="margin-top:24px"><strong>Email</strong><br>nexoracrm.gh@gmail.com</p></div>
+  <form class="form" onsubmit="sendEnquiry(event)">
+   <input id="clientName" required placeholder="Your full name">
+   <input id="clientEmail" type="email" required placeholder="Your email address">
+   <select id="interest"><option value="">I'm interested in...</option><option>Buying a property</option><option>Property information</option><option>General enquiry</option></select>
+   <textarea id="message" required placeholder="Tell us what you are looking for..."></textarea>
+   <button class="btn" type="submit">SEND ENQUIRY →</button>
+   <small style="color:#777">Your email application will open with your enquiry prepared for sending.</small>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">NEXORA <span>ESTATES</span></div>
+ <p>Exceptional Properties. Extraordinary Possibilities.</p>
+ <p>© 2026 NEXORA ESTATES. All rights reserved.</p>
+ <p>Property listings and images are illustrative demonstration content.</p>
+</footer>
+
+<div class="modal" id="propertyModal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div class="gallery-main">
+   <img id="galleryImage" src="" alt="Property gallery image">
+   <button class="gallery-arrow prev" onclick="changeImage(-1)">‹</button>
+   <button class="gallery-arrow next" onclick="changeImage(1)">›</button>
+   <span class="gallery-count" id="galleryCount"></span>
+  </div>
+  <div class="modal-content">
+   <div class="eyebrow" id="modalLocation"></div>
+   <h2 id="modalTitle"></h2>
+   <div class="price" id="modalPrice"></div>
+   <p id="modalDescription"></p>
+   <p id="modalFeatures"></p>
+   <div class="thumbs" id="galleryThumbs"></div>
+   <a class="btn" href="#contact" onclick="closeModal()">ENQUIRE ABOUT THIS PROPERTY →</a>
+  </div>
+ </div>
+</div>
+
+<script>
+const properties=[
+{id:1,title:"The Palm Residence",city:"Dubai",type:"Villa",price:"$4,850,000",bed:5,bath:6,area:"6,200 sq ft",tag:"FEATURED",description:"A contemporary luxury waterfront residence with elegant architecture and spacious interiors.",images:[
+"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
+{id:2,title:"Mayfair Grand Penthouse",city:"London",type:"Penthouse",price:"$7,200,000",bed:4,bath:4,area:"3,800 sq ft",tag:"EXCLUSIVE",description:"An elegant city residence with refined interiors and contemporary design.",images:[
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
+{id:3,title:"Riviera Ocean Estate",city:"Monaco",type:"Estate",price:"$12,500,000",bed:6,bath:7,area:"8,100 sq ft",tag:"LUXURY",description:"A Mediterranean-inspired estate with generous living spaces and beautiful architecture.",images:[
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
+{id:4,title:"Manhattan Sky Residence",city:"New York",type:"Apartment",price:"$3,950,000",bed:3,bath:3,area:"2,400 sq ft",tag:"CITY LIVING",description:"A stylish urban residence with contemporary interiors and beautiful city living.",images:[
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
+{id:5,title:"Saadiyat Beach Villa",city:"Abu Dhabi",type:"Villa",price:"$5,600,000",bed:5,bath:5,area:"5,500 sq ft",tag:"WATERFRONT",description:"A coastal villa concept combining modern architecture and peaceful outdoor living.",images:[
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"]},
+{id:6,title:"Parisian Heritage Apartment",city:"Paris",type:"Apartment",price:"$2,750,000",bed:3,bath:2,area:"1,900 sq ft",tag:"CLASSIC",description:"A Parisian-inspired residence celebrating timeless design and beautiful interior details.",images:[
+"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]}
+];
+
+let currentProperty=null,currentImage=0;
+
+function renderProperties(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const country=document.getElementById("country").value;
+ const type=document.getElementById("type").value;
+ const filtered=properties.filter(p=>(p.title.toLowerCase().includes(search)||p.city.toLowerCase().includes(search))&&(!country||p.city===country)&&(!type||p.type===type));
+ const grid=document.getElementById("propertyGrid");
+ if(!filtered.length){grid.innerHTML='<div class="no-results">No matching properties found. Try another search.</div>';return;}
+ grid.innerHTML=filtered.map(p=>`
+ <article class="card">
+  <div class="card-image"><img src="${p.images[0]}" alt="${p.title}" loading="lazy"><span class="tag">${p.tag}</span></div>
+  <div class="info">
+   <div class="location">${p.city} · ${p.type}</div>
+   <h3>${p.title}</h3>
+   <div class="price">${p.price}</div>
+   <div class="features"><span>🛏 ${p.bed} Bedrooms</span><span>▣ ${p.bath} Bathrooms</span></div>
+   <button class="details" onclick="openModal(${p.id})">VIEW PROPERTY & GALLERY →</button>
+  </div>
+ </article>`).join("");
+}
+
+function openModal(id){
+ currentProperty=properties.find(p=>p.id===id);
+ currentImage=0;
+ document.getElementById("modalTitle").textContent=currentProperty.title;
+ document.getElementById("modalLocation").textContent=currentProperty.city+" · "+currentProperty.type;
+ document.getElementById("modalPrice").textContent=currentProperty.price;
+ document.getElementById("modalDescription").textContent=currentProperty.description;
+ document.getElementById("modalFeatures").textContent=currentProperty.bed+" Bedrooms | "+currentProperty.bath+" Bathrooms | "+currentProperty.area;
+ updateGallery();
+ document.getElementById("propertyModal").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function updateGallery(){
+ const images=currentProperty.images;
+ document.getElementById("galleryImage").src=images[currentImage];
+ document.getElementById("galleryCount").textContent=(currentImage+1)+" / "+images.length;
+ document.getElementById("galleryThumbs").innerHTML=images.map((url,i)=>`<img src="${url}" class="${i===currentImage?'active':''}" alt="Property photo ${i+1}" onclick="showImage(${i})">`).join("");
+}
+function showImage(i){currentImage=i;updateGallery()}
+function changeImage(direction){
+ currentImage=(currentImage+direction+currentProperty.images.length)%currentProperty.images.length;
+ updateGallery();
+}
+function closeModal(){
+ document.getElementById("propertyModal").style.display="none";
+ document.body.style.overflow="auto";
+}
+function sendEnquiry(event){
+ event.preventDefault();
+ const name=document.getElementById("clientName").value.trim();
+ const email=document.getElementById("clientEmail").value.trim();
+ const interest=document.getElementById("interest").value;
+ const message=document.getElementById("message").value.trim();
+ const subject=encodeURIComponent("Nexora Estates Property Enquiry");
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nInterest: "+interest+"\n\nMessage:\n"+message);
+ window.location.href="mailto:nexoracrm.gh@gmail.com?subject="+subject+"&body="+body;
+}
+renderProperties();
+</script>
+</body>
+</html>
