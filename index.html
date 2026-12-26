@@ -151,13 +151,16 @@ footer p{font-size:11px;color:#aeb5ad;line-height:2}
 <section class="contact" id="contact">
  <div class="contact-wrap">
   <div><div class="eyebrow">LET'S CONNECT</div><h2>Find Your Next Exceptional Address.</h2><p>Interested in a property or want to learn more about Nexora Estates? Send us an enquiry.</p><p style="margin-top:24px"><strong>Email</strong><br>nexoracrm.gh@gmail.com</p></div>
-  <form class="form" onsubmit="sendEnquiry(event)">
-   <input id="clientName" required placeholder="Your full name">
-   <input id="clientEmail" type="email" required placeholder="Your email address">
-   <select id="interest"><option value="">I'm interested in...</option><option>Buying a property</option><option>Property information</option><option>General enquiry</option></select>
-   <textarea id="message" required placeholder="Tell us what you are looking for..."></textarea>
+  <form class="form" action="https://formsubmit.co/nexoracrm.gh@gmail.com" method="POST">
+   <input type="hidden" name="_subject" value="New Nexora Estates property enquiry">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+   <input id="clientName" name="Name" required placeholder="Your full name">
+   <input id="clientEmail" name="Email" type="email" required placeholder="Your email address">
+   <select id="interest" name="Enquiry type"><option value="">I'm interested in...</option><option>Buying a property</option><option>Property information</option><option>General enquiry</option></select>
+   <textarea id="message" name="Message" required placeholder="Tell us what you are looking for..."></textarea>
    <button class="btn" type="submit">SEND ENQUIRY →</button>
-   <small style="color:#777">Your email application will open with your enquiry prepared for sending.</small>
+   <small style="color:#777">Your enquiry will be submitted directly. We may contact you by email.</small>
   </form>
  </div>
 </section>
