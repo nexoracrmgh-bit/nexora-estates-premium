@@ -170,7 +170,7 @@ footer p{font-size:11px;color:#aeb5ad;line-height:2}
  <div class="logo">NEXORA <span>ESTATES</span></div>
  <p>Exceptional Properties. Extraordinary Possibilities.</p>
  <p>© 2026 NEXORA ESTATES. All rights reserved.</p>
- <p>Property listings and images are illustrative demonstration content.</p>
+ <p>Property listings and images are illustrative demonstration content. Room photos are sample interiors and may not depict the same property.</p>
 </footer>
 
 <div class="modal" id="propertyModal" onclick="if(event.target===this)closeModal()">
@@ -181,6 +181,7 @@ footer p{font-size:11px;color:#aeb5ad;line-height:2}
    <button class="gallery-arrow prev" onclick="changeImage(-1)">‹</button>
    <button class="gallery-arrow next" onclick="changeImage(1)">›</button>
    <span class="gallery-count" id="galleryCount"></span>
+   <span class="gallery-count" id="galleryLabel" style="left:15px;right:auto"></span>
   </div>
   <div class="modal-content">
    <div class="eyebrow" id="modalLocation"></div>
@@ -196,42 +197,36 @@ footer p{font-size:11px;color:#aeb5ad;line-height:2}
 
 <script>
 const properties=[
-{id:1,title:"The Palm Residence",city:"Dubai",type:"Villa",price:"$4,850,000",bed:5,bath:6,area:"6,200 sq ft",tag:"FEATURED",description:"A contemporary luxury waterfront residence with elegant architecture and spacious interiors.",images:[
-"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
-{id:2,title:"Mayfair Grand Penthouse",city:"London",type:"Penthouse",price:"$7,200,000",bed:4,bath:4,area:"3,800 sq ft",tag:"EXCLUSIVE",description:"An elegant city residence with refined interiors and contemporary design.",images:[
-"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
-{id:3,title:"Riviera Ocean Estate",city:"Monaco",type:"Estate",price:"$12,500,000",bed:6,bath:7,area:"8,100 sq ft",tag:"LUXURY",description:"A Mediterranean-inspired estate with generous living spaces and beautiful architecture.",images:[
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
-{id:4,title:"Manhattan Sky Residence",city:"New York",type:"Apartment",price:"$3,950,000",bed:3,bath:3,area:"2,400 sq ft",tag:"CITY LIVING",description:"A stylish urban residence with contemporary interiors and beautiful city living.",images:[
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]},
-{id:5,title:"Saadiyat Beach Villa",city:"Abu Dhabi",type:"Villa",price:"$5,600,000",bed:5,bath:5,area:"5,500 sq ft",tag:"WATERFRONT",description:"A coastal villa concept combining modern architecture and peaceful outdoor living.",images:[
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"]},
-{id:6,title:"Parisian Heritage Apartment",city:"Paris",type:"Apartment",price:"$2,750,000",bed:3,bath:2,area:"1,900 sq ft",tag:"CLASSIC",description:"A Parisian-inspired residence celebrating timeless design and beautiful interior details.",images:[
-"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"]}
+{id:1,title:"The Palm Residence",city:"Dubai",type:"Villa",price:"$4,850,000",bed:5,bath:6,area:"6,200 sq ft",tag:"FEATURED",description:"A contemporary luxury waterfront residence with elegant architecture and spacious interiors.",images:["https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]},
+{id:2,title:"Mayfair Grand Penthouse",city:"London",type:"Penthouse",price:"$7,200,000",bed:4,bath:4,area:"3,800 sq ft",tag:"EXCLUSIVE",description:"An elegant city residence with refined interiors and contemporary design.",images:["https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]},
+{id:3,title:"Riviera Ocean Estate",city:"Monaco",type:"Estate",price:"$12,500,000",bed:6,bath:7,area:"8,100 sq ft",tag:"LUXURY",description:"A Mediterranean-inspired estate with generous living spaces and beautiful architecture.",images:["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]},
+{id:4,title:"Manhattan Sky Residence",city:"New York",type:"Apartment",price:"$3,950,000",bed:3,bath:3,area:"2,400 sq ft",tag:"CITY LIVING",description:"A stylish urban residence with contemporary interiors and beautiful city living.",images:["https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]},
+{id:5,title:"Saadiyat Beach Villa",city:"Abu Dhabi",type:"Villa",price:"$5,600,000",bed:5,bath:5,area:"5,500 sq ft",tag:"WATERFRONT",description:"A coastal villa concept combining modern architecture and peaceful outdoor living.",images:["https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]},
+{id:6,title:"Parisian Heritage Apartment",city:"Paris",type:"Apartment",price:"$2,750,000",bed:3,bath:2,area:"1,900 sq ft",tag:"CLASSIC",description:"A Parisian-inspired residence celebrating timeless design and beautiful interior details.",images:["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1722247478803-54dd67b86c41?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1778731525509-6f6f07cb6ddb?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1768946131530-358c52c4c42d?auto=format&fit=crop&w=1200&q=85",
+"https://images.unsplash.com/photo-1771239048280-0724031de3a4?auto=format&fit=crop&w=1200&q=85"]}
 ];
 
 let currentProperty=null,currentImage=0;
@@ -273,6 +268,7 @@ function updateGallery(){
  const images=currentProperty.images;
  document.getElementById("galleryImage").src=images[currentImage];
  document.getElementById("galleryCount").textContent=(currentImage+1)+" / "+images.length;
+ document.getElementById("galleryLabel").textContent=["Exterior","Living room","Kitchen","Bedroom","Bathroom"][currentImage] || "Property photo";
  document.getElementById("galleryThumbs").innerHTML=images.map((url,i)=>`<img src="${url}" class="${i===currentImage?'active':''}" alt="Property photo ${i+1}" onclick="showImage(${i})">`).join("");
 }
 function showImage(i){currentImage=i;updateGallery()}
